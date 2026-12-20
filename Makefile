@@ -1,9 +1,12 @@
-.PHONY: dev down test-go test-py lint fmt
+.PHONY: dev down test-go test-py lint fmt hooks
 
+hooks:
+	git config core.hooksPath .githooks
+	
 fmt:
 	go fmt github.com/deq-labs/triac/...
 	uv run --directory tools ruff format .
-	
+
 dev:
 	docker compose up -d --wait
 
@@ -20,4 +23,3 @@ lint:
 	go vet github.com/deq-labs/triac/...
 	uv run --directory tools ruff check .
 	uv run --directory tools ruff format --check .
-	

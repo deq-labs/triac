@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "pre-push: running lint + tests..."
+make lint test-py || {
+  echo "pre-push: checks failed, push aborted."
+  exit 1
+}

@@ -1,5 +1,9 @@
-.PHONY: dev down test-go test-py lint
+.PHONY: dev down test-go test-py lint fmt
 
+fmt:
+	go fmt github.com/deq-labs/triac/...
+	uv run --directory tools ruff format .
+	
 dev:
 	docker compose up -d --wait
 
